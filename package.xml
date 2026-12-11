@@ -13,6 +13,7 @@
 
   <exec_depend>openrtm_aist</exec_depend>
   <exec_depend>openrtm_aist_python</exec_depend>
+  <exec_depend>rospy</exec_depend>
 
   <export>
     <pip_requirements>requirements.txt</pip_requirements>

@@ -11,11 +11,11 @@ rospy.init_node("load",anonymous=True)
 
 import argparse
 import sys
+import time
 parser = argparse.ArgumentParser()
 parser.add_argument("manager", help="ex localhost:2810")
 args = parser.parse_args(rospy.myargv(argv=sys.argv)[1:])
 
-import sys
 from omniORB import CORBA
 import OpenRTM_aist
 import RTM
@@ -31,14 +31,12 @@ while True:
     except (CORBA.TRANSIENT, CORBA.COMM_FAILURE):
         print("Waiting for Manager to start...")
     except Exception as e:
-        print(f"Unexpected error: {e}")
+        print("Unexpected error: {}".format(e))
     time.sleep(1)
 
 mgr = obj._narrow(RTM.Manager)
 
 rtcs = []
-
-import time
 
 time.sleep(3) # wait for rtmlaunch.py.
 

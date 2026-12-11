@@ -1,9 +1,8 @@
 # rtcloader
 
-## install
-```
-pip3 install pkgconfig
-```
+## 依存関係
+
+Melodicでは `catkin_virtualenv` がPython 2環境を作り、`requirements.txt` の `pkgconfig` をインストールする。Noeticではシステムの `python3-pkgconfig` を使用する。
 
 ## load.py
 manager(rtcd)に対し、rtcをロードする.

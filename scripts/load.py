@@ -17,6 +17,7 @@ rospy.init_node("load",anonymous=True)
 
 import sys
 import argparse
+import time
 parser = argparse.ArgumentParser()
 parser.add_argument("module", help="ex <packagename>/<modulename>")
 parser.add_argument("manager", help="ex localhost:2810")
@@ -37,7 +38,7 @@ while True:
     except (CORBA.TRANSIENT, CORBA.COMM_FAILURE):
         print("Waiting for Manager to start...")
     except Exception as e:
-        print(f"Unexpected error: {e}")
+        print("Unexpected error: {}".format(e))
     time.sleep(1)
 
 mgr = obj._narrow(RTM.Manager)
